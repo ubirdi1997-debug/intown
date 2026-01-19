@@ -402,7 +402,7 @@ async def update_booking_status(
 # ============= Professional Routes =============
 
 @api_router.get("/professionals")
-async def get_professionals(user: dict = Depends(get_current_user)):
+async def get_professionals():
     professionals = await db.professionals.find({}, {'_id': 0}).to_list(100)
     return professionals
 
